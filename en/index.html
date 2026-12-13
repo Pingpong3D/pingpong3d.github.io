@@ -29,69 +29,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Pingpong3D: Whole Table Tennis Matches in 3D from a Single Camera", "description": "Pingpong3D turns an ordinary table tennis video, a TV broadcast or a phone by the court, into a 3D match you can view from any angle: both players' full-body motion, the ball's flight and every landing point, lined up against professional players at the moment of contact.", "url": "https://pingpong3d.github.io/en/", "inLanguage": "en", "image": "https://pingpong3d.github.io/media/og_en.jpg", "author": {"@type": "Person", "name": "钟鸣洋", "alternateName": "Mingyang Zhong"}, "about": {"@type": "SoftwareApplication", "name": "Pingpong3D", "applicationCategory": "SportsApplication"}, "sameAs": ["https://www.youtube.com/watch?v=znmov_M5QFA"]}</script>
+<link rel="stylesheet" href="/site.css">
 <style>
 /* Layout: broadcast slate. Centered academic masthead (after the Vid2Player3D project page), footage on dark
    "screens" with mono slate tags, a 680px reading column inside a 1180px stage. Lime is the ball: used once per view. */
-:root {
-  --paper: #F5F6F1;
-  --ink: #11140F;
-  --ink-2: #484F44;
-  --ink-3: #737B6E;
-  --rule: #DADFD2;
-  --chip: #EBEEE4;
-  --screen: #0D100C;
-  --screen-rule: #20251E;
-  --on-screen: #F2F4EE;
-  --lime: #CDF23C;
-  --lime-ink: #4C6800;
-  --on-lime: #11140F;
-  --f-display: "Archivo", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --f-body: "Archivo", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, "Noto Sans SC", monospace;
-  --stage: 1180px;
-  --read: 680px;
-  --radius: 12px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0B0D0A; --ink: #ECEFE6; --ink-2: #A9B0A2; --ink-3: #778070; --rule: #242922; --chip: #151912;
-    --screen: #050604; --screen-rule: #1C2119; --on-screen: #F2F4EE;
-    --lime: #CDF23C; --lime-ink: #CDF23C; --on-lime: #0B0D0A; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0B0D0A; --ink: #ECEFE6; --ink-2: #A9B0A2; --ink-3: #778070; --rule: #242922; --chip: #151912;
-  --screen: #050604; --screen-rule: #1C2119; --on-screen: #F2F4EE;
-  --lime: #CDF23C; --lime-ink: #CDF23C; --on-lime: #0B0D0A; color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 16.5px/1.72 var(--f-body);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 64px;
-}
-a { color: inherit; }
-img, video { max-width: 100%; }
-:focus-visible { outline: 2px solid var(--lime-ink); outline-offset: 3px; border-radius: 4px; }
-.mono { font-family: var(--f-mono); }
-.stage { max-width: var(--stage); margin-inline: auto; }
-.read { max-width: var(--read); margin-inline: auto; }
-
-/* top bar */
-.bar { max-width: var(--stage); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
-.mark { display: inline-flex; align-items: center; gap: 9px; font: 700 15px/1 var(--f-display); font-stretch: 108%; letter-spacing: .01em; text-decoration: none; }
-.mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 28%, transparent); }
-.langs { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
-.langs button { appearance: none; border: 0; background: none; color: var(--ink-3); font: 600 13px/1 var(--f-body); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
-.langs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-
 /* masthead */
 .mast { text-align: center; padding-block: clamp(36px, 7vw, 84px) clamp(28px, 4vw, 44px); }
 .eyebrow { font: 500 12px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
@@ -205,8 +146,6 @@ p { margin: 0; }
 .copy.ok .label { display: none; }
 .copy.ok .done { display: inline; }
 .thanks p { font-size: 15px; color: var(--ink-2); }
-footer { max-width: var(--stage); margin: clamp(72px, 9vw, 112px) auto 0; padding-top: 18px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font: 400 12px/1.6 var(--f-mono); color: var(--ink-3); letter-spacing: .03em; }
-
 @media (max-width: 860px) {
   .steps { grid-template-columns: minmax(0, 1fr); }
   .steps li { padding: 0 0 26px 28px; }
@@ -235,9 +174,6 @@ footer { max-width: var(--stage); margin: clamp(72px, 9vw, 112px) auto 0; paddin
   .poster:hover img { transform: none; }
 }
 
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.langs a { color: var(--ink-3); font: 600 13px/1 var(--f-body); padding: 7px 12px; border-radius: 999px; text-decoration: none; }
-.langs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .poster { aspect-ratio: 16 / 9; }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .player { aspect-ratio: 16 / 9; }
@@ -249,6 +185,10 @@ footer { max-width: var(--stage); margin: clamp(72px, 9vw, 112px) auto 0; paddin
 <body>
 <div class="bar">
   <a class="mark" href="/en/" id="top">Pingpong3D</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/" aria-current="page">Project</a>
+    <a href="/en/news/">News</a>
+  </nav>
   <div class="langs" role="group" aria-label="Language / 语言"><a href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/en/" hreflang="en" lang="en" aria-current="page">EN</a></div>
 </div>
 
@@ -261,12 +201,13 @@ footer { max-width: var(--stage); margin: clamp(72px, 9vw, 112px) auto 0; paddin
   <p class="tagline">Understand the pros. Understand yourself.</p>
   <p class="byline">Mingyang Zhong</p>
   <p class="org">Pingpong3D · October 2026</p>
-  <nav class="links">
+  <nav class="links" aria-label="On this page">
     <a class="pill pill--primary" href="#video"><i class="tri" aria-hidden="true"></i>Video</a>
     <a class="pill" href="#results">Results</a>
     <a class="pill" href="#method">Method</a>
     <a class="pill" href="#cite">BibTeX</a>
   </nav>
+  <a class="latest" href="/en/news/ball-tracking/"><time datetime="2026-12-12">12.12</time> Faster ball tracking, smoother replays <span aria-hidden="true">→</span></a>
 </header>
 
 <figure class="stage hero">

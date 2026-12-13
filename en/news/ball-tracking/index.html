@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faster ball tracking, smoother replays · Pingpong3D</title>
+<meta name="description" content="Our lightweight tracker matched our 99.08% benchmark in about a fifth of the original detector’s time across 64 clips. We also changed how 3D replays handle short occlusions.">
+<link rel="canonical" href="https://pingpong3d.github.io/en/news/ball-tracking/">
+<link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/news/ball-tracking/">
+<link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/news/ball-tracking/">
+<link rel="alternate" hreflang="x-default" href="https://pingpong3d.github.io/news/ball-tracking/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pingpong3D">
+<meta property="og:title" content="Faster ball tracking, smoother replays · Pingpong3D">
+<meta property="og:description" content="Our lightweight tracker matched our 99.08% benchmark in about a fifth of the original detector’s time across 64 clips. We also changed how 3D replays handle short occlusions.">
+<meta property="og:url" content="https://pingpong3d.github.io/en/news/ball-tracking/">
+<meta property="og:image" content="https://pingpong3d.github.io/media/flight-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D0A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/news/news.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "name": "Faster ball tracking, smoother replays",
+  "url": "https://pingpong3d.github.io/en/news/ball-tracking/",
+  "inLanguage": "en",
+  "description": "Our lightweight tracker matched our 99.08% benchmark in about a fifth of the original detector’s time across 64 clips. We also changed how 3D replays handle short occlusions.",
+  "image": "https://pingpong3d.github.io/media/flight-share.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pingpong3D",
+    "url": "https://pingpong3d.github.io/"
+  },
+  "headline": "Faster ball tracking, smoother replays",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "mainEntityOfPage": "https://pingpong3d.github.io/en/news/ball-tracking/",
+  "author": {
+    "@type": "Organization",
+    "name": "Pingpong3D",
+    "url": "https://pingpong3d.github.io/"
+  },
+  "articleSection": "Research update"
+}</script>
+</head>
+<body>
+<div class="bar">
+  <a class="mark" href="/en/" id="top">Pingpong3D</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/en/">Project</a>
+    <a href="/en/news/" aria-current="location">News</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language / 语言"><a href="/news/ball-tracking/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/en/news/ball-tracking/" hreflang="en" lang="en" aria-current="page">EN</a></div>
+</div>
+
+<main class="stage">
+<article>
+  <header class="intro">
+    <div class="meta"><time datetime="2026-12-12">December 12, 2026</time><span>Research update</span></div>
+    <h1>Faster ball tracking, <wbr>smoother replays</h1>
+    <p>Our lightweight tracker took 80.37% less time than the original detector across 64 clips. We also improved 3D replays so the ball can stay in motion even when it slips out of view.</p>
+  </header>
+  <div class="cover"><img src="/media/flight.webp" srcset="/media/flight-small.webp 900w, /media/flight.webp 2400w"
+           sizes="(max-width: 600px) 100vw, (max-width: 1212px) 96vw, 1180px" width="2400" height="1104" fetchpriority="high"
+           alt="Illustration of successive ball positions over the net and through a bounce."></div>
+  <dl class="highlights">
+    <div><dt>Lightweight hit rate</dt><dd>99.08%</dd></div>
+    <div><dt>Throughput vs. original</dt><dd>5.09×</dd></div>
+    <div><dt>Net gain in replayed shots</dt><dd>+63</dd></div>
+  </dl>
+  <div class="layout">
+    <nav class="contents" aria-label="On this page">
+      <a class="all-news" href="/en/news/"><span aria-hidden="true">←</span> All news</a>
+      <a href="#tracking">Detection speed</a>
+      <a href="#blind-test">Blind evaluation</a>
+      <a href="#broadcast">Camera cuts</a>
+      <a href="#replay">Occlusions</a>
+      <a href="#full-matches">Full matches</a>
+    </nav>
+    <div class="copy">
+      <section id="tracking">
+        <h2>Finding the ball in less time</h2>
+        <p>On December 11, we went through 64 clips from two matches, looking for the moments when we lost the ball. Sometimes it was a white streak. Sometimes it passed right by a fingertip. Watching where the ball came from and where it went next made it easier to pinpoint its center.</p>
+        <p>That day, we raised our development-set hit rate from 96.68% to <strong>99.08%</strong>. We kept that computationally expensive version as a reference. On December 12, we cut down on repeated work across the whole image and spent more time on the small regions where we were losing the ball.</p>
+        <table>
+          <caption>Development set · 64 clips, 5,094 visible-ball frames</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Hits</th><th scope="col">Hit rate</th><th scope="col">Total time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original BlurBall</th><td>4,330</td><td>85.00%</td><td>722.87 s</td></tr>
+            <tr><th scope="row">Reference</th><td>5,047</td><td>99.08%</td><td aria-label="No comparable timing">—</td></tr>
+            <tr class="focus"><th scope="row">Lightweight</th><td>5,047</td><td>99.08%</td><td>141.91 s</td></tr>
+            <tr><th scope="row">With a second pass</th><td>5,075</td><td>99.63%</td><td>204.11 s</td></tr>
+          </tbody>
+        </table>
+        <p class="note">A hit is within 12 pixels of the reference center at 1080p. Missing detections count as misses. We score held, dead, absent and ambiguous balls separately. Timings cover offline ball detection on the same Apple M5, excluding 3D reconstruction, and vary with machine load. We have no comparable timing for the reference version.</p>
+        <p>The lightweight version matched the reference hit count and beat the original detector on time in all 64 clips, achieving <strong>5.09 times the original throughput</strong>. We later added a second pass for motion blur and sudden changes of direction. It picked up 28 more hits and still processed 3.54 times as much footage per second as the original.</p>
+      </section>
+
+      <section id="blind-test">
+        <h2>Two matches we hadn’t seen</h2>
+        <p>We froze the lightweight tracker and took six clips each from two matches that played no part in training or tuning. The most noticeable difference was how often we lost the ball for three or more consecutive scored frames: <strong>37 times before, just 3 after</strong>. Our blind hit rate of 96.15%, however, fell short of the 98% overall target we had set in advance.</p>
+        <table>
+          <caption>New matches · Blind results and a later retest</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Match A</th><th scope="col">Match B</th><th scope="col">Overall</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original</th><td>79.04%</td><td>78.35%</td><td>78.63%</td></tr>
+            <tr class="focus"><th scope="row">Lightweight, blind</th><td>95.39%</td><td>96.69%</td><td>96.15%</td></tr>
+            <tr><th scope="row">Second pass, retest</th><td>96.65%</td><td>99.85%</td><td>98.51%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">After deduplication, Match A had 477 scored visible-ball frames and Match B had 665. An AI assistant annotated the reference centers frame by frame, without independent double review. The original detector had 898 hits and the lightweight tracker had 1,098.</p>
+        <figure class="runtime">
+          <figcaption>Detection time · 12 blind clips<span>3.01× throughput</span></figcaption>
+          <div><span>Original</span><i aria-hidden="true"></i><b>200.86 s</b></div>
+          <div><span>Lightweight</span><i aria-hidden="true" style="width:33.19%"></i><b>66.67 s</b></div>
+        </figure>
+        <p>After we saw the misses, the second pass recovered another 27 hits on the same footage. <strong>The 98.51% retest does not replace the blind result.</strong> Match A also remained below our per-match target of 97%.</p>
+      </section>
+
+      <section id="broadcast">
+        <h2>From a close-up to a wide shot</h2>
+        <p>During a serve in Fan Zhendong and Ma Long’s match at the 2021 Chinese National Games, the ball went out of frame at the top of a toss. When it came back, our tracker was still looking at the crowd, 759 pixels away.</p>
+        <p>We now look for the ball afresh after a camera cut and distinguish a ball on the palm from a toss or a ball in play. On that same frame, the error fell to <strong>3.1 pixels</strong>. We only reconstruct the flight in 3D when we can reliably locate the table in the shot.</p>
+        <table>
+          <caption>Broadcast footage · Three rallies and three extra service clips</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Footage</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Moving-ball hits</th><td>Main view</td><td>120 / 120</td></tr>
+            <tr><th scope="row">Moving-ball hits</th><td>Close-up</td><td>7 / 7</td></tr>
+            <tr><th scope="row">Detections with no visible ball</th><td>Both views</td><td>9 / 81</td></tr>
+            <tr><th scope="row">Ball-on-palm hits</th><td>Extra service clips</td><td>78 / 81</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The three rallies span 319 frames and were used in development. Finding the moving ball in all 127 visible frames does not mean every frame was classified correctly or that the tracker would do as well over a full match.</p>
+      </section>
+
+      <section id="replay">
+        <h2>Out of sight, still in the replay</h2>
+        <p>When we couldn’t tell whether a ball landed short or deep, we sometimes left the entire shot out of the replay. We now ask two separate questions: <strong>Can we draw a physically plausible path? Can we use it to make a tactical judgment?</strong></p>
+        <p>During a brief occlusion, we estimate the ball’s position from its observed flight. If the path passes our physics checks, we keep drawing it. Estimates never count as new observations, and uncertain placements stay out of tactical judgments. We leave a gap if the ball would pass through the net or table, or if there is no valid solution.</p>
+        <figure class="coverage">
+          <figcaption>3D replay, frame by frame</figcaption>
+          <fieldset>
+            <legend class="visually-hidden">Select a rally</legend>
+            <input type="radio" name="rally" id="rally-1">
+            <label for="rally-1">Rally 1</label>
+            <input type="radio" name="rally" id="rally-2" checked>
+            <label for="rally-2">Rally 2</label>
+            <input type="radio" name="rally" id="rally-3">
+            <label for="rally-3">Rally 3</label>
+            <div class="rally panel-1">
+              <div class="frame-row">
+                <span>Before</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:1"></i><i class="estimate" style="--n:3"></i><i class="shown" style="--n:37"></i></div>
+                <b>41/41</b>
+              </div>
+              <div class="frame-row">
+                <span>After</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:1"></i><i class="estimate" style="--n:3"></i><i class="shown" style="--n:37"></i></div>
+                <b>41/41</b>
+              </div>
+              <p>Both versions draw 41 frames. Both estimate three positions near the start.</p>
+            </div>
+            <div class="rally panel-2">
+              <div class="frame-row">
+                <span>Before</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:11"></i><i class="gap" style="--n:6"></i></div>
+                <b>11/17</b>
+              </div>
+              <div class="frame-row">
+                <span>After</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:11"></i><i class="estimate" style="--n:5"></i><i class="shown" style="--n:1"></i></div>
+                <b>17/17</b>
+              </div>
+              <p>The old replay stopped six frames early. Five estimates bridge the gap to an observed final frame.</p>
+            </div>
+            <div class="rally panel-3">
+              <div class="frame-row">
+                <span>Before</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:13"></i><i class="gap" style="--n:5"></i><i class="shown" style="--n:10"></i></div>
+                <b>23/28</b>
+              </div>
+              <div class="frame-row">
+                <span>After</span>
+                <div class="strip" aria-hidden="true"><i class="shown" style="--n:13"></i><i class="estimate" style="--n:5"></i><i class="shown" style="--n:10"></i></div>
+                <b>28/28</b>
+              </div>
+              <p>The old replay cut out for five frames. Estimates now connect the two stretches of observations across that 0.2-second gap.</p>
+            </div>
+          </fieldset>
+          <div class="legend">
+            <span class="shown">Observed</span>
+            <span class="estimate">Estimated</span>
+            <span class="gap">Gap</span>
+          </div>
+        </figure>
+        <p>In those three rallies, 86 frames fell between hits with a valid main-camera calibration. Replay coverage rose from <strong>75 to 86 frames</strong> across the two research versions. In the new version, observations supported 73 frames and physics supplied estimates for 13.</p>
+        <p>We had reference centers for 62 frames. Projected back into the video, the new 3D path landed within 12 pixels in all 62. For the other 24 we can only check coverage. Even an accurate projection doesn’t tell us exactly how far the ball was from the camera.</p>
+      </section>
+
+      <section id="full-matches">
+        <h2>63 more shots across two matches</h2>
+        <p>Finally, we applied the old and new display rules to the same set of fitted trajectories from two full matches. The new rules brought back 109 shots and removed 46 that had been shown before but failed the new physics checks.</p>
+        <table>
+          <caption>3D replay · Shots displayed</caption>
+          <thead><tr><th scope="col">Match</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2021 National Games</th><td>436</td><td>452</td><td>+16</td></tr>
+            <tr><th scope="row">Paris 2024 Olympics</th><td>507</td><td>554</td><td>+47</td></tr>
+            <tr class="focus"><th scope="row">Total</th><td>943</td><td>1,006</td><td>+63</td></tr>
+          </tbody>
+        </table>
+        <p class="note">This measures replay coverage, not match-wide accuracy. We only compare shots with a fitted time interval.</p>
+        <h3>Next: occlusions after the bounce</h3>
+        <p>We kept the known hit and bounce times but deliberately removed ball observations from the start of each occlusion onward. The research version drew all 14 frames. Of the eight frames with reference centers, only five landed within 12 pixels. Once the ball changes direction on a bounce, its earlier flight is less informative.</p>
+        <p>These are research results from December 11–12. We’ll work on reducing errors after the bounce and run a fresh blind evaluation before deciding whether to replace the default detector.</p>
+      </section>
+      <nav class="end" aria-label="After the article">
+        <a href="/en/news/"><span aria-hidden="true">←</span> All news</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer>
+  <span>Pingpong3D · 2026</span>
+  <span>Understand the pros. Understand yourself.</span>
+</footer>
+</body>
+</html>

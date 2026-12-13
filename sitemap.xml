@@ -2,14 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pingpong3d.github.io/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/"/>
   </url>
   <url>
     <loc>https://pingpong3d.github.io/en/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://pingpong3d.github.io/news/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/news/"/>
+  </url>
+  <url>
+    <loc>https://pingpong3d.github.io/en/news/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/news/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/news/"/>
+  </url>
+  <url>
+    <loc>https://pingpong3d.github.io/news/ball-tracking/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/news/ball-tracking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/news/ball-tracking/"/>
+  </url>
+  <url>
+    <loc>https://pingpong3d.github.io/en/news/ball-tracking/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://pingpong3d.github.io/news/ball-tracking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pingpong3d.github.io/en/news/ball-tracking/"/>
   </url>
 </urlset>
