@@ -2,7 +2,7 @@
 .intro { padding-block: clamp(34px, 4vw, 60px) clamp(24px, 2.6vw, 36px); }
 .intro h1 { margin-top: 13px; }
 .intro p { margin-top: 15px; }
-.intro p span { display: block; }
+.intro .phrase { display: inline-block; white-space: nowrap; }
 .film { max-width: min(100%, clamp(820px, 112vh, 1080px)); margin-inline: auto; }
 .screen { position: relative; background: var(--screen); border-radius: var(--radius); }
 .screen video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: inherit; }
@@ -20,27 +20,15 @@
 }
 .play-film svg { display: block; width: clamp(52px, 7vw, 78px); margin: auto; border-radius: 50%; background: var(--lime); box-shadow: 0 4px 26px #0004; }
 .play-film:focus-visible { outline-offset: -5px; outline-color: white; }
-.chapters:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 14px; }
-.chapters button {
-  border: none;
-  border-top: 2px solid var(--rule);
-  text-align: start;
-  padding: 12px 0 8px;
-  font: 500 16px/1.45 var(--f-body);
-  color: var(--ink-2);
-  background: none;
-  cursor: pointer;
-}
-.chapters span { display: block; font: 500 13px/1.5 var(--f-mono); margin-bottom: 4px; }
-.chapters [aria-current], .chapters button:hover { border-color: var(--lime-ink); color: var(--lime-ink); }
-.film figcaption, .pose figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-top: 14px; }
+.film figcaption, .forearm figcaption, .pose figcaption { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-top: 14px; }
 .film figcaption { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; }
-.film a, .credits a, .cue { text-decoration: underline; text-underline-offset: .24em; }
+.film a, .credits a { text-decoration: underline; text-underline-offset: .24em; }
 .film a:hover, .credits a:hover { color: var(--lime-ink); }
-.cue { font: 500 .92em var(--f-mono); color: var(--lime-ink); white-space: nowrap; }
+
+.forearm, .pose { margin: 32px 0; }
+.forearm img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
 /* One camera and pose. Native radios keep comparison available without script. */
-.pose { margin: 32px 0; }
 .pose fieldset {
   min-width: 0;
   margin: 0;
@@ -81,8 +69,6 @@
 .copy .credits h2 { font-size: 20px; margin: 0; }
 .credits .note { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
-  .chapters button { font-size: 14px; }
-  .chapters span { font-size: 12px; }
   .film figcaption { font-size: 13px; }
 }
 @media (max-width: 600px) {
@@ -94,9 +80,6 @@
   .pose-options input:checked + label { border-color: var(--lime); }
 }
 @media (max-width: 440px) {
-  .chapters button { font-size: clamp(11px, 3.2vw, 14px); padding-top: 8px; }
-  .chapters span { font-size: 10px; }
-  .chapters:not([hidden]) { margin-top: 10px; gap: 3px; }
   .film figcaption { margin-top: 8px; }
   .pose-options { font-size: 13px; }
 }
